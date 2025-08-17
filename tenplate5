@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>CSSプロパティ網羅サンプル集</title>
+<style>
+body { font-family:sans-serif; padding:20px; background:#f5f5f5; }
+h1,h2,h3 { margin:20px 0 10px; }
+.preview-box { border:1px solid #ddd; padding:10px; margin-bottom:15px; background:#fff; }
+
+/* ====== レイアウト ====== */
+.prop-flex { display:flex; gap:10px; }
+.prop-grid { display:grid; grid-template-columns:1fr 2fr; gap:5px; }
+.prop-block { display:block; width:100%; background:#eee; padding:5px; }
+.prop-inline { display:inline-block; background:#ddd; padding:5px; }
+
+/* ====== ボックスモデル ====== */
+.prop-margin { margin:15px; background:#cce; padding:5px; }
+.prop-padding { padding:15px; background:#cec; }
+.prop-width { width:150px; background:#ecc; padding:5px; }
+.prop-height { height:50px; background:#cee; padding:5px; }
+.prop-box-sizing { box-sizing:border-box; width:150px; padding:20px; border:5px solid #333; }
+
+/* ====== タイポグラフィ ====== */
+.prop-font-size { font-size:24px; }
+.prop-font-weight { font-weight:bold; }
+.prop-font-style { font-style:italic; }
+.prop-text-align { text-align:center; }
+.prop-line-height { line-height:2; }
+.prop-letter-spacing { letter-spacing:3px; }
+.prop-text-transform { text-transform:uppercase; }
+.prop-color { color:#007BFF; }
+
+/* ====== 背景 ====== */
+.prop-bg-color { background:#28a745; color:#fff; padding:5px; }
+.prop-bg-gradient { background:linear-gradient(45deg,#ff7e5f,#feb47b); color:#fff; padding:5px; }
+
+/* ====== ボーダー・影 ====== */
+.prop-border { border:3px dashed #FF5733; padding:5px; }
+.prop-border-radius { border-radius:15px; border:1px solid #333; padding:5px; }
+.prop-box-shadow { box-shadow:0 5px 15px rgba(0,0,0,0.3); padding:10px; }
+
+/* ====== リスト ====== */
+ul.horizontal { display:flex; gap:15px; list-style:none; padding:0; margin:0; }
+ul.icons li::before { content:"✔"; margin-right:5px; color:green; }
+
+/* ====== アニメーション・トランスフォーム ====== */
+.prop-transform { transform:rotate(15deg) scale(1.2); display:inline-block; background:#28a745; color:#fff; padding:5px; }
+.prop-transition { transition:all 0.5s ease; background:#ff7e5f; padding:5px; display:inline-block; cursor:pointer; }
+.prop-transition:hover { background:#feb47b; }
+@keyframes bounce { 0%,100%{transform:translateY(0);}50%{transform:translateY(-20px);} }
+.prop-bounce { display:inline-block; animation:bounce 1s infinite; }
+
+/* ====== フィルター ====== */
+.prop-blur { filter:blur(2px); padding:5px; background:#ccc; }
+.prop-brightness { filter:brightness(1.5); padding:5px; background:#ddd; }
+.prop-contrast { filter:contrast(200%); padding:5px; background:#eee; }
+
+/* ====== その他 ====== */
+.prop-cursor { cursor:pointer; background:#007BFF; color:#fff; padding:5px; }
+.prop-opacity { opacity:0.5; background:#28a745; color:#fff; padding:5px; }
+
+/* ====== レスポンシブ ====== */
+@media (max-width:600px) { .prop-flex, .prop-grid { flex-direction:column; grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+
+<h1>CSSプロパティ網羅サンプル集</h1>
+
+<h2>レイアウト</h2>
+<div class="preview-box prop-flex">
+  <div style="background:#eee;padding:5px;">Flex1</div>
+  <div style="background:#ddd;padding:5px;">Flex2</div>
+</div>
+<div class="preview-box prop-grid">
+  <div style="background:#eee;padding:5px;">Grid1</div>
+  <div style="background:#ddd;padding:5px;">Grid2</div>
+</div>
+<div class="preview-box prop-block">Block表示</div>
+<div class="preview-box prop-inline">Inline-block表示</div>
+
+<h2>ボックスモデル</h2>
+<div class="preview-box prop-margin">margin:15px</div>
+<div class="preview-box prop-padding">padding:15px</div>
+<div class="preview-box prop-width">width:150px</div>
+<div class="preview-box prop-height">height:50px</div>
+<div class="preview-box prop-box-sizing">box-sizing:border-box</div>
+
+<h2>タイポグラフィ</h2>
+<div class="preview-box prop-font-size">font-size:24px</div>
+<div class="preview-box prop-font-weight">font-weight:bold</div>
+<div class="preview-box prop-font-style">font-style:italic</div>
+<div class="preview-box prop-text-align">text-align:center</div>
+<div class="preview-box prop-line-height">line-height:2</div>
+<div class="preview-box prop-letter-spacing">letter-spacing:3px</div>
+<div class="preview-box prop-text-transform">text-transform:uppercase</div>
+<div class="preview-box prop-color">color:#007BFF</div>
+
+<h2>背景</h2>
+<div class="preview-box prop-bg-color">background-color</div>
+<div class="preview-box prop-bg-gradient">linear-gradient背景</div>
+
+<h2>ボーダー・影</h2>
+<div class="preview-box prop-border">border</div>
+<div class="preview-box prop-border-radius">border-radius</div>
+<div class="preview-box prop-box-shadow">box-shadow</div>
+
+<h2>リスト</h2>
+<div class="preview-box">
+  <ul class="horizontal">
+    <li>横並び1</li>
+    <li>横並び2</li>
+  </ul>
+</div>
+<div class="preview-box">
+  <ul class="icons">
+    <li>アイコン付き1</li>
+    <li>アイコン付き2</li>
+  </ul>
+</div>
+
+<h2>アニメーション・トランスフォーム</h2>
+<div class="preview-box prop-transform">transform: rotate + scale</div>
+<div class="preview-box prop-transition">transition: hoverで色変化</div>
+<div class="preview-box prop-bounce">bounceアニメーション</div>
+
+<h2>フィルター</h2>
+<div class="preview-box prop-blur">filter: blur(2px)</div>
+<div class="preview-box prop-brightness">filter: brightness(1.5)</div>
+<div class="preview-box prop-contrast">filter: contrast(200%)</div>
+
+<h2>その他</h2>
+<div class="preview-box prop-cursor">cursor:pointer</div>
+<div class="preview-box prop-opacity">opacity:0.5</div>
+
+</body>
+</html>
